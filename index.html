@@ -3,167 +3,378 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1A1D24">
 <title>Shri Ganesh Enterprises — Shafts, Automobile, Hydraulic & Pneumatic Components</title>
 <meta name="description" content="Shri Ganesh Enterprises, Taraori (Karnal, Haryana) — manufacturer and supplier of precision shafts, automobile components, hydraulic components and pneumatic components.">
 <link rel="icon" href="images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blue:#1f3a93; --blue2:#2a4fc4; --red:#d0241f; --dark:#12182a;
-  --ink:#1f2633; --muted:#5b6678; --line:#e3e8f0; --bg:#f6f8fb; --card:#ffffff;
-  --radius:14px; --shadow:0 10px 30px rgba(20,24,42,.08);
+  --graphite:#1A1D24; --steel:#3C4654; --paper:#F3EFE4; --paper2:#EAE4D4; --card:#FBF9F2;
+  --orange:#E8590C; --orange-dark:#C94A09; --blue:#1F3A5C;
+  --ink:#21242B; --muted:#5B5546; --line:#D8D0B9; --line-dark:rgba(255,255,255,.14);
+  --radius:6px;
+  --f-display:'Oswald',"Arial Narrow",Arial,sans-serif;
+  --f-body:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --f-mono:'IBM Plex Mono',"SFMono-Regular",Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+body{font-family:var(--f-body);color:var(--ink);background:var(--paper);line-height:1.65;font-size:16px}
 a{text-decoration:none;color:inherit}
-img{display:block;max-width:100%}
+img,svg{display:block;max-width:100%}
 .container{width:min(1180px,92%);margin:0 auto}
-.btn{display:inline-block;padding:12px 26px;border-radius:40px;font-weight:700;font-size:.95rem;transition:.2s;cursor:pointer;border:2px solid transparent}
-.btn-primary{background:var(--red);color:#fff}
-.btn-primary:hover{background:#ad1b17}
-.btn-ghost{border-color:#fff;color:#fff}
-.btn-ghost:hover{background:#fff;color:var(--blue)}
-.section{padding:78px 0}
-.section h2{font-size:2rem;color:var(--blue);text-align:center;margin-bottom:8px}
-.section .lead{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 46px}
-.eyebrow{display:block;text-align:center;color:var(--red);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
+.ic{width:1em;height:1em;stroke:currentColor}
 
-/* top bar */
-.topbar{background:var(--dark);color:#cfd6e6;font-size:.82rem}
-.topbar .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 0}
-.topbar b{color:#fff}
-.topbar span{opacity:.9}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+
+/* ticked corner marks — the drawing-sheet motif, reused on every card */
+.ticked{position:relative}
+.ticked::before,.ticked::after{content:"";position:absolute;width:13px;height:13px;border:2px solid var(--graphite);opacity:.28;pointer-events:none}
+.ticked::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.ticked::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;font-family:var(--f-display);font-weight:600;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;border:2px solid transparent;transition:.18s;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.btn-primary{background:var(--orange);color:var(--graphite)}
+.btn-primary:hover{background:#ff6b1a}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+
+.section{padding:88px 0}
+.section h2{font-family:var(--f-display);font-size:2.1rem;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);text-align:center;margin-bottom:10px}
+.section .lead{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 50px;font-size:1.02rem}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--blue);font-family:var(--f-mono);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;margin-bottom:14px}
+.eyebrow::before,.eyebrow::after{content:"";height:1px;width:28px;background:var(--line)}
+.eyebrow.left{justify-content:flex-start}
+.eyebrow.left::before{display:none}
+
+/* title block (replaces top info bar) */
+.titleblock{background:var(--graphite);color:#aab2c3;font-family:var(--f-mono);font-size:.74rem}
+.titleblock .container{display:flex;flex-wrap:wrap;gap:0;padding:9px 0}
+.tb-cell{padding:2px 20px;border-left:1px solid var(--line-dark)}
+.tb-cell:first-child{border-left:0;padding-left:0}
+.tb-cell b{color:#e9e4d6;font-weight:600}
 
 /* header */
-header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(0,0,0,.06)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+header{background:var(--paper);position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{height:52px}
-.menu{display:flex;gap:28px;align-items:center}
-.menu a{font-weight:600;color:var(--ink);font-size:.95rem;position:relative}
-.menu a:hover{color:var(--red)}
-.menu a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--red);transition:.25s}
+.brand img{height:46px}
+.menu{display:flex;gap:30px;align-items:center}
+.menu a{font-family:var(--f-display);font-weight:500;color:var(--ink);font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;position:relative;padding-bottom:4px}
+.menu a:hover{color:var(--orange-dark)}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--orange);transition:.22s}
 .menu a:hover::after{width:100%}
-.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer}
-.hamburger span{width:26px;height:3px;background:var(--blue);border-radius:2px}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--ink)}
 
 /* hero */
-.hero{background:linear-gradient(120deg,#16205a 0%,#1f3a93 55%,#2a4fc4 100%);color:#fff;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-120px;top:-80px;width:460px;height:460px;background:radial-gradient(circle,rgba(208,36,31,.35),transparent 65%);border-radius:50%}
-.hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:86px 0;position:relative;z-index:2}
-.hero h1{font-size:2.9rem;line-height:1.12;margin-bottom:18px}
-.hero h1 span{color:#ffd34d}
-.hero p{font-size:1.1rem;color:#dfe5f5;margin-bottom:28px;max-width:560px}
+.hero{background:var(--graphite);color:#fff;position:relative;overflow:hidden;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:36px 36px}
+.hero::after{content:"";position:absolute;right:-10%;top:50%;transform:translateY(-50%);width:560px;height:560px;background:radial-gradient(circle,rgba(232,89,12,.16),transparent 68%);pointer-events:none}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding:84px 0;position:relative;z-index:2}
+.hero .eyebrow{color:#b9c2cf;justify-content:flex-start}
+.hero .eyebrow::before{display:none}
+.hero h1{font-family:var(--f-display);font-size:2.9rem;line-height:1.1;text-transform:uppercase;letter-spacing:.005em;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{font-size:1.07rem;color:#d7dbe3;margin-bottom:30px;max-width:520px}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:26px;backdrop-filter:blur(4px)}
-.hero-card h3{font-size:1.05rem;margin-bottom:14px;color:#ffd34d}
-.hero-card ul{list-style:none}
-.hero-card li{padding:8px 0 8px 28px;position:relative;color:#eaf0ff;font-size:.96rem;border-bottom:1px dashed rgba(255,255,255,.14)}
-.hero-card li:last-child{border:0}
-.hero-card li::before{content:"✦";position:absolute;left:0;color:var(--red);font-weight:700}
+.hero-art{width:100%;height:auto}
 
-/* stats */
-.stats{background:#fff}
-.stats .container{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:40px 0}
-.stat{text-align:center;padding:14px;border-right:1px solid var(--line)}
-.stat:last-child{border:0}
-.stat b{display:block;font-size:2rem;color:var(--red);font-weight:800}
-.stat span{color:var(--muted);font-size:.9rem}
+/* spec strip */
+.specstrip{background:var(--paper2);border-bottom:1px solid var(--line)}
+.specstrip .container{display:grid;grid-template-columns:repeat(4,1fr);padding:34px 0}
+.spec{text-align:center;padding:10px;border-left:1px solid var(--line)}
+.spec:first-child{border-left:0}
+.spec b{display:block;font-family:var(--f-display);font-size:1.9rem;color:var(--orange-dark);font-weight:700}
+.spec span{font-family:var(--f-mono);color:var(--muted);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* icon tiles (shared by category + product cards) */
+.icon-tile{aspect-ratio:16/10;background:
+  linear-gradient(0deg,rgba(31,58,92,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(31,58,92,.05) 1px,transparent 1px),
+  var(--paper2);
+  background-size:10px 10px,10px 10px,auto;
+  display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.icon-tile .ic{width:54px;height:54px;color:var(--graphite);transition:.25s}
+.cat:hover .icon-tile .ic,.card:hover .icon-tile .ic{color:var(--orange-dark);transform:scale(1.08)}
 
 /* categories */
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.cat{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.25s;border:1px solid var(--line)}
-.cat:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,24,42,.14)}
-.cat .pic{aspect-ratio:4/3;background:#eef2f7;overflow:hidden}
-.cat .pic img{width:100%;height:100%;object-fit:cover}
-.cat .body{padding:18px 18px 22px}
-.cat h3{color:var(--blue);font-size:1.12rem;margin-bottom:6px}
-.cat p{color:var(--muted);font-size:.9rem}
+.cat{background:var(--card);border:1px solid var(--line);transition:.2s}
+.cat:hover{transform:translateY(-4px);box-shadow:6px 6px 0 rgba(26,29,36,.08)}
+.cat .body{padding:18px 20px 22px}
+.cat .code{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;color:var(--blue);margin-bottom:8px}
+.cat h3{font-family:var(--f-display);text-transform:uppercase;font-size:1.1rem;margin-bottom:6px}
+.cat p{color:var(--muted);font-size:.88rem}
 
 /* products */
-#products{background:#fff}
-.prod-group{margin-bottom:54px}
+#products{background:var(--card)}
+.prod-group{margin-bottom:58px}
 .prod-group:last-child{margin-bottom:0}
-.group-head{display:flex;align-items:center;gap:14px;margin-bottom:24px;border-left:5px solid var(--red);padding-left:14px}
-.group-head h3{color:var(--blue);font-size:1.5rem}
-.group-head p{color:var(--muted);font-size:.9rem}
+.group-head{display:flex;align-items:baseline;gap:18px;margin-bottom:26px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.group-head .num{font-family:var(--f-mono);font-size:1.6rem;color:var(--orange-dark);font-weight:600}
+.group-head h3{font-family:var(--f-display);text-transform:uppercase;font-size:1.4rem}
+.group-head p{color:var(--muted);font-size:.88rem;margin-top:2px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cdd7ea}
-.card .pic{aspect-ratio:4/3;background:#eef2f7;overflow:hidden}
-.card .pic img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.card:hover .pic img{transform:scale(1.06)}
-.card .info{padding:16px;flex:1;display:flex;flex-direction:column}
-.card .tag{align-self:flex-start;background:#eaf0ff;color:var(--blue);font-size:.68rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:30px;margin-bottom:10px}
-.card h4{font-size:1.02rem;color:var(--ink);margin-bottom:6px}
+.card{background:var(--paper);border:1px solid var(--line);transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:6px 6px 0 rgba(26,29,36,.08);border-color:#c5bb9d}
+.card .info{padding:16px 18px 20px;flex:1;display:flex;flex-direction:column}
+.card .code{align-self:flex-start;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;color:var(--blue);border:1px solid var(--line);padding:3px 8px;margin-bottom:11px}
+.card h4{font-family:var(--f-body);font-weight:700;font-size:1rem;color:var(--ink);margin-bottom:6px}
 .card p{color:var(--muted);font-size:.86rem;flex:1}
 
 /* why */
-#why{background:linear-gradient(180deg,#f6f8fb,#eef2f8)}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.why-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border-top:4px solid var(--red)}
-.why-card .ic{width:52px;height:52px;border-radius:12px;background:#eaf0ff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px}
-.why-card h4{color:var(--blue);margin-bottom:8px;font-size:1.1rem}
+#why{background:var(--paper)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.why-card{background:var(--card);padding:28px;border:1px dashed var(--line)}
+.why-card .ic{width:34px;height:34px;color:var(--orange-dark);margin-bottom:16px}
+.why-card h4{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.01em;color:var(--ink);margin-bottom:8px;font-size:1.02rem}
 .why-card p{color:var(--muted);font-size:.92rem}
 
-/* about */
-#about .container{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-#about .pic img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%}
-#about h2{text-align:left;margin-bottom:16px}
+/* about / nameplate */
+#about{background:var(--card)}
+#about .container{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center}
+.nameplate{position:relative;background:var(--graphite);color:#cfd6e0;padding:38px 34px;font-family:var(--f-mono);
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 10px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),7px 7px 0 rgba(31,58,92,.18)}
+.nameplate .rivet{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8a93a4,#40475a 70%)}
+.nameplate .rivet.tl{top:12px;left:12px}.nameplate .rivet.tr{top:12px;right:12px}
+.nameplate .rivet.bl{bottom:12px;left:12px}.nameplate .rivet.br{bottom:12px;right:12px}
+.np-eyebrow{display:block;color:var(--orange);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.nameplate h3{font-family:var(--f-display);color:#fff;font-size:1.5rem;letter-spacing:.02em;text-transform:uppercase;margin-bottom:22px}
+.np-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.1);font-size:.82rem}
+.np-row span{color:#8d96a8;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+.np-row b{color:#e9e4d6;font-weight:600;text-align:right}
+#about h2{text-align:left;margin-bottom:16px;font-size:1.9rem}
+#about .eyebrow{justify-content:flex-start}
+#about .eyebrow::before{display:none}
 #about p{color:var(--muted);margin-bottom:14px}
-#about ul{list-style:none;margin-top:8px}
-#about li{padding:8px 0 8px 30px;position:relative;font-weight:600;color:var(--ink)}
-#about li::before{content:"✔";position:absolute;left:0;color:var(--red)}
+#about ul{list-style:none;margin-top:10px}
+#about li{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:600;color:var(--ink);font-size:.94rem}
+#about li .ic{width:16px;height:16px;color:var(--orange-dark);flex-shrink:0}
 
 /* contact */
-#contact{background:var(--dark);color:#dfe5f5}
+#contact{background:var(--graphite);color:#d7dbe3}
 #contact h2{color:#fff}
-#contact .lead{color:#aeb8d0}
+#contact .lead{color:#9aa3b5}
+#contact .eyebrow{color:#9aa3b5}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
-.cbox{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:26px;text-align:center}
-.cbox .ic{font-size:1.8rem;margin-bottom:12px}
-.cbox h4{color:#ffd34d;margin-bottom:8px;font-size:1.05rem}
-.cbox p,.cbox a{color:#cfd6e6;font-size:.94rem;word-break:break-word}
+.cbox{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);padding:28px;text-align:left}
+.cbox .ic{width:26px;height:26px;color:var(--orange);margin-bottom:14px}
+.cbox h4{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.04em;color:#fff;margin-bottom:10px;font-size:.96rem}
+.cbox p,.cbox a{color:#b7bfcf;font-size:.92rem;word-break:break-word;font-family:var(--f-mono)}
 .cbox a:hover{color:#fff}
-.map-wrap{margin-top:34px;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
-.map-wrap iframe{width:100%;height:300px;border:0;filter:grayscale(.2) contrast(1.05)}
+.map-wrap{margin-top:34px;border:1px solid rgba(255,255,255,.15)}
+.map-wrap iframe{width:100%;height:300px;border:0;filter:grayscale(.3) contrast(1.05) invert(.92) hue-rotate(180deg)}
 
 /* footer */
-footer{background:#0b0f1c;color:#9aa6bf;font-size:.88rem}
-footer .container{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding:48px 0 24px}
-footer h5{color:#fff;margin-bottom:14px;font-size:1rem}
-footer a{display:block;padding:4px 0;color:#9aa6bf}
+footer{background:#0E1017;color:#7e879c;font-size:.88rem}
+footer .container{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding:50px 0 24px}
+footer .brand{font-family:var(--f-display);color:#fff;text-transform:uppercase;letter-spacing:.03em;font-size:1.2rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+footer .brand .ic{width:24px;height:24px;color:var(--orange)}
+footer p{max-width:320px}
+footer h5{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:14px;font-size:.78rem}
+footer a{display:flex;align-items:center;gap:8px;padding:5px 0;color:#7e879c}
 footer a:hover{color:#fff}
-footer .brand img{height:48px;margin-bottom:12px}
-.copy{border-top:1px solid rgba(255,255,255,.08);text-align:center;padding:16px 0;color:#6b7690;font-size:.82rem}
+footer a .ic{width:14px;height:14px;flex-shrink:0}
+.copy{border-top:1px solid rgba(255,255,255,.08);text-align:center;padding:16px 0;color:#565e70;font-size:.8rem;font-family:var(--f-mono)}
 
 @media(max-width:980px){
   .hero .container{grid-template-columns:1fr;padding:60px 0}
+  .hero-art{max-width:420px}
   .cats,.grid{grid-template-columns:repeat(2,1fr)}
   .why-grid{grid-template-columns:1fr}
-  .stats .container{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(2){border:0}
+  .specstrip .container{grid-template-columns:repeat(2,1fr)}
+  .spec:nth-child(2n+1){border-left:0}
+  .spec:nth-child(n+3){border-top:1px solid var(--line);padding-top:20px}
   #about .container,.contact-grid{grid-template-columns:1fr}
+  #about .container{gap:36px}
   footer .container{grid-template-columns:1fr}
 }
 @media(max-width:640px){
-  .menu{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:10px 20px;box-shadow:0 10px 20px rgba(0,0,0,.1)}
+  .menu{display:none;position:absolute;top:74px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:6px 20px 14px;border-bottom:1px solid var(--line)}
   .menu.open{display:flex}
-  .menu a{padding:12px 0;border-bottom:1px solid var(--line);width:100%}
+  .menu a{padding:13px 0;border-bottom:1px solid var(--line);width:100%}
   .hamburger{display:flex}
   .hero h1{font-size:2.1rem}
   .cats,.grid{grid-template-columns:1fr}
-  .section{padding:54px 0}
+  .section{padding:58px 0}
+  .tb-cell{padding:2px 12px;font-size:.68rem}
 }
 </style>
 </head>
 <body>
 
-<!-- TOP BAR -->
-<div class="topbar">
+<!-- ICON SPRITE -->
+<svg style="display:none" aria-hidden="true">
+<defs>
+<g id="ic-defaults"></g>
+</defs>
+
+<symbol id="i-shaft-cat" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="24" x2="46" y2="24" stroke-width="1" stroke-dasharray="7 2 1 2"/>
+<rect x="10" y="17" width="28" height="14"/>
+<rect x="4" y="20" width="7" height="8"/><rect x="37" y="20" width="7" height="8"/>
+</g></symbol>
+
+<symbol id="i-auto-cat" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 30 L10 19 Q14 13 22 13 L28 13 Q36 13 38 20 L42 30"/>
+<line x1="4" y1="30" x2="44" y2="30"/>
+<circle cx="14" cy="32" r="4"/><circle cx="34" cy="32" r="4"/>
+</g></symbol>
+
+<symbol id="i-hyd-cat" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="6" y="15" width="22" height="18"/>
+<line x1="28" y1="24" x2="40" y2="24" stroke-width="4"/>
+<line x1="38" y1="18" x2="38" y2="30"/>
+</g></symbol>
+
+<symbol id="i-pneu-cat" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="15" width="24" height="18"/>
+<line x1="4" y1="24" x2="12" y2="24" stroke-width="3"/><line x1="36" y1="24" x2="44" y2="24" stroke-width="3"/>
+<line x1="18" y1="9" x2="18" y2="15" stroke-dasharray="2 2"/><line x1="30" y1="9" x2="30" y2="15" stroke-dasharray="2 2"/>
+</g></symbol>
+
+<!-- shafts -->
+<symbol id="i-sh-transmission" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="24" x2="46" y2="24" stroke-width="1" stroke-dasharray="7 2 1 2"/>
+<rect x="8" y="18" width="32" height="12"/><rect x="2" y="20" width="7" height="8"/><rect x="39" y="20" width="7" height="8"/>
+</g></symbol>
+
+<symbol id="i-sh-splined" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="24" x2="46" y2="24" stroke-width="1" stroke-dasharray="7 2 1 2"/>
+<rect x="17" y="18" width="25" height="12"/><rect x="2" y="20" width="12" height="8"/>
+<g stroke-width="1.5"><line x1="3.5" y1="19" x2="3.5" y2="29"/><line x1="6.3" y1="19" x2="6.3" y2="29"/><line x1="9.1" y1="19" x2="9.1" y2="29"/><line x1="11.9" y1="19" x2="11.9" y2="29"/></g>
+</g></symbol>
+
+<symbol id="i-sh-pistonrod" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="24" x2="46" y2="24" stroke-width="1" stroke-dasharray="7 2 1 2"/>
+<line x1="6" y1="22" x2="38" y2="22" stroke-width="5"/>
+<rect x="36" y="15" width="8" height="18"/>
+</g></symbol>
+
+<symbol id="i-sh-axle" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="24" x2="46" y2="24" stroke-width="1" stroke-dasharray="7 2 1 2"/>
+<rect x="4" y="21" width="10" height="6"/><rect x="14" y="16" width="20" height="16"/><rect x="34" y="20" width="10" height="8"/>
+</g></symbol>
+
+<!-- automobile -->
+<symbol id="i-au-gears" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="18" cy="25" r="9"/><circle cx="33" cy="21" r="6"/><circle cx="18" cy="25" r="2.4"/><circle cx="33" cy="21" r="1.6"/>
+<g stroke-width="1.8"><line x1="18" y1="13" x2="18" y2="16"/><line x1="18" y1="34" x2="18" y2="37"/><line x1="6" y1="25" x2="9" y2="25"/><line x1="27" y1="25" x2="30" y2="25"/>
+<line x1="33" y1="12" x2="33" y2="14.5"/><line x1="33" y1="27.5" x2="33" y2="30"/></g>
+</g></symbol>
+
+<symbol id="i-au-axleassy" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="24" x2="23" y2="24" stroke-width="5"/>
+<circle cx="32" cy="24" r="12"/><circle cx="32" cy="24" r="3"/>
+<g stroke-width="1.8"><circle cx="32" cy="14" r="1.4"/><circle cx="32" cy="34" r="1.4"/><circle cx="22" cy="24" r="1.4"/><circle cx="42" cy="24" r="1.4"/></g>
+</g></symbol>
+
+<symbol id="i-au-bracket" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 9 H17 V34 H34" stroke-width="5"/>
+<circle cx="13.5" cy="16" r="1.8"/><circle cx="27" cy="34" r="1.8"/>
+</g></symbol>
+
+<symbol id="i-au-bushes" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="7"/>
+</g></symbol>
+
+<!-- hydraulic -->
+<symbol id="i-hy-cylinder" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="6" y="15" width="20" height="18"/><line x1="26" y1="24" x2="40" y2="24" stroke-width="4"/><rect x="38" y="19" width="4" height="10"/>
+</g></symbol>
+
+<symbol id="i-hy-pistongland" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="8"/>
+<line x1="24" y1="9" x2="24" y2="15" stroke-width="1.6"/><line x1="24" y1="33" x2="24" y2="39" stroke-width="1.6"/>
+</g></symbol>
+
+<symbol id="i-hy-valveblock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="12" width="32" height="24"/>
+<circle cx="16" cy="18" r="1.8"/><circle cx="32" cy="18" r="1.8"/><circle cx="16" cy="30" r="1.8"/><circle cx="32" cy="30" r="1.8"/>
+<path d="M19 24 L29 24 M25.5 20.5 L29 24 L25.5 27.5" stroke-width="1.7"/>
+</g></symbol>
+
+<symbol id="i-hy-fittings" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 8 L34 14 L34 28 L24 34 L14 28 L14 14 Z"/>
+<line x1="17" y1="18" x2="31" y2="18" stroke-width="1.4"/><line x1="17" y1="22.5" x2="31" y2="22.5" stroke-width="1.4"/>
+</g></symbol>
+
+<!-- pneumatic -->
+<symbol id="i-pn-cylinder" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="15" width="24" height="18"/><line x1="4" y1="24" x2="12" y2="24" stroke-width="3"/><line x1="36" y1="24" x2="44" y2="24" stroke-width="3"/>
+<line x1="18" y1="9" x2="18" y2="15" stroke-dasharray="2 2" stroke-width="1.5"/><line x1="30" y1="9" x2="30" y2="15" stroke-dasharray="2 2" stroke-width="1.5"/>
+</g></symbol>
+
+<symbol id="i-pn-valve" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="14" width="32" height="20"/><line x1="24" y1="14" x2="24" y2="34"/>
+<path d="M12 24 L20 24 M17 21 L20 24 L17 27" stroke-width="1.6"/>
+<path d="M36 24 L28 24 M31 21 L28 24 L31 27" stroke-width="1.6"/>
+</g></symbol>
+
+<symbol id="i-pn-airfit" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="7" y="18" width="13" height="12"/><line x1="20" y1="24" x2="40" y2="24" stroke-width="3"/>
+<path d="M29 17 Q34 24 29 31" stroke-width="1.6"/>
+</g></symbol>
+
+<symbol id="i-pn-sealkit" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="9" stroke-dasharray="3 3.4"/>
+</g></symbol>
+
+<!-- ui icons -->
+<symbol id="i-caliper" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 10 V38 H12 V32"/><path d="M40 10 V38 H34 V32"/><line x1="12" y1="24" x2="34" y2="24"/>
+<g stroke-width="1.3"><line x1="12" y1="18" x2="12" y2="30"/><line x1="18" y1="20" x2="18" y2="28"/><line x1="24" y1="20" x2="24" y2="28"/><line x1="30" y1="20" x2="30" y2="28"/></g>
+</g></symbol>
+
+<symbol id="i-shieldcheck" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 6 L40 12 V22 C40 32 33 39 24 42 C15 39 8 32 8 22 V12 Z"/>
+<path d="M16 23 L21 29 L33 16" stroke-width="2.5"/>
+</g></symbol>
+
+<symbol id="i-crate" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 16 L24 8 L42 16 L24 24 Z"/><path d="M6 16 V32 L24 40 V24"/><path d="M42 16 V32 L24 40"/>
+</g></symbol>
+
+<symbol id="i-stamp" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="24" cy="17" r="11"/>
+<path d="M24 10 L26.5 15 L32 15.8 L28 19.5 L29 25 L24 22.3 L19 25 L20 19.5 L16 15.8 L21.5 15 Z" stroke-width="1.3"/>
+<path d="M18 27 L14.5 40 L24 34.5 L33.5 40 L30 27"/>
+</g></symbol>
+
+<symbol id="i-handshake" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 24 H18 L24 30 L30 24 H42"/><path d="M14 18 L20 24"/><path d="M34 18 L28 24"/>
+</g></symbol>
+
+<symbol id="i-pin" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 6 C16 6 10 12 10 20 C10 30 24 42 24 42 C24 42 38 30 38 20 C38 12 32 6 24 6 Z"/><circle cx="24" cy="20" r="5"/>
+</g></symbol>
+
+<symbol id="i-phone" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M10 8 H18 L21 16 L16 19 C18 25 23 30 29 32 L32 27 L40 30 V38 C40 40 38 42 36 42 C20 42 6 28 6 12 C6 10 8 8 10 8 Z"/></symbol>
+
+<symbol id="i-mail" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="6" y="12" width="36" height="24" rx="1"/><path d="M6 14 L24 28 L42 14"/>
+</g></symbol>
+
+<symbol id="i-rupee" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="24" cy="24" r="16"/>
+<text x="24" y="31" font-size="16" font-weight="700" text-anchor="middle" stroke="none" fill="currentColor" font-family="Arial,sans-serif">₹</text>
+</g></symbol>
+</svg>
+
+<!-- TITLE BLOCK -->
+<div class="titleblock">
   <div class="container">
-    <span>📍 Taraori, Karnal, Haryana — 132116</span>
-    <span>GST: <b>06EFYPP8740D1ZT</b> &nbsp;|&nbsp; MSME: <b>UDYAM-HR-10-0115006</b></span>
+    <div class="tb-cell">UNIT &nbsp;<b>Taraori, Karnal, Haryana — 132116</b></div>
+    <div class="tb-cell">GST &nbsp;<b>06EFYPP8740D1ZT</b></div>
+    <div class="tb-cell">MSME &nbsp;<b>UDYAM-HR-10-0115006</b></div>
   </div>
 </div>
 
@@ -187,32 +398,51 @@ footer .brand img{height:48px;margin-bottom:12px}
 <section class="hero" id="home">
   <div class="container">
     <div>
-      <h1>Precision <span>Shafts</span> & Engineering Components</h1>
-      <p>Shri Ganesh Enterprises manufactures and supplies quality shafts, automobile, hydraulic and pneumatic components — built to specification and trusted across industry.</p>
+      <span class="eyebrow">SGE // Manufacturing Unit — Est. Taraori</span>
+      <h1>Precision-Machined <em>Components</em>, Built to Spec</h1>
+      <p>Shri Ganesh Enterprises manufactures and supplies shafts, automobile, hydraulic and pneumatic components — machined to tolerance, inspected before dispatch, and trusted across the industry.</p>
       <div class="cta">
         <a href="#products" class="btn btn-primary">View Products</a>
         <a href="#contact" class="btn btn-ghost">Contact Us</a>
       </div>
     </div>
-    <div class="hero-card">
-      <h3>We Deal In</h3>
-      <ul>
-        <li>Shafts — precision & custom</li>
-        <li>Automobile Components</li>
-        <li>Hydraulic Components</li>
-        <li>Pneumatic Components</li>
-      </ul>
-    </div>
+    <svg class="hero-art" viewBox="0 0 520 240" role="img" aria-label="Dimensioned drawing of a precision shaft">
+      <line x1="10" y1="120" x2="510" y2="120" stroke="rgba(255,255,255,.3)" stroke-width="1" stroke-dasharray="18 6 2 6"/>
+      <g fill="none" stroke="#F3EFE4" stroke-width="2">
+        <rect x="60" y="96" width="60" height="48"/>
+        <rect x="120" y="104" width="220" height="32"/>
+        <rect x="340" y="92" width="70" height="56"/>
+      </g>
+      <g stroke="#F3EFE4" stroke-width="1.3">
+        <line x1="68" y1="96" x2="68" y2="144"/><line x1="77" y1="96" x2="77" y2="144"/><line x1="86" y1="96" x2="86" y2="144"/>
+        <line x1="95" y1="96" x2="95" y2="144"/><line x1="104" y1="96" x2="104" y2="144"/><line x1="113" y1="96" x2="113" y2="144"/>
+      </g>
+      <g stroke="#E8590C" stroke-width="1.3" fill="none">
+        <line x1="60" y1="178" x2="410" y2="178"/>
+        <line x1="60" y1="170" x2="60" y2="186"/><line x1="410" y1="170" x2="410" y2="186"/>
+        <path d="M60 178 L73 173 M60 178 L73 183"/><path d="M410 178 L397 173 M410 178 L397 183"/>
+      </g>
+      <text x="235" y="200" fill="#E8590C" font-family="'IBM Plex Mono',monospace" font-size="13" text-anchor="middle">L 250 ±0.1</text>
+      <text x="420" y="104" fill="#F3EFE4" font-family="'IBM Plex Mono',monospace" font-size="13">⌀42 h7</text>
+      <line x1="412" y1="100" x2="416" y2="100" stroke="#F3EFE4" stroke-width="1"/>
+      <line x1="88" y1="96" x2="88" y2="58" stroke="#F3EFE4" stroke-width="1"/>
+      <line x1="88" y1="58" x2="150" y2="58" stroke="#F3EFE4" stroke-width="1"/>
+      <text x="154" y="62" fill="#c7cedb" font-family="'IBM Plex Mono',monospace" font-size="11.5">6-SPLINE DRIVE END</text>
+      <g font-family="'IBM Plex Mono',monospace" fill="#6f7890" font-size="10">
+        <text x="330" y="222">DWG SGE-001</text>
+        <text x="430" y="222">SCALE 1:2</text>
+      </g>
+    </svg>
   </div>
 </section>
 
-<!-- STATS -->
-<section class="stats">
+<!-- SPEC STRIP -->
+<section class="specstrip">
   <div class="container">
-    <div class="stat"><b>4+</b><span>Product Categories</span></div>
-    <div class="stat"><b>16+</b><span>Components Supplied</span></div>
-    <div class="stat"><b>100%</b><span>Quality Checked</span></div>
-    <div class="stat"><b>MSME</b><span>Registered Unit</span></div>
+    <div class="spec"><b>4</b><span>Product Categories</span></div>
+    <div class="spec"><b>16</b><span>Components Supplied</span></div>
+    <div class="spec"><b>100%</b><span>Quality Checked</span></div>
+    <div class="spec"><b>MSME</b><span>Registered Unit</span></div>
   </div>
 </section>
 
@@ -223,21 +453,21 @@ footer .brand img{height:48px;margin-bottom:12px}
     <h2>Our Product Categories</h2>
     <p class="lead">A complete range of engineering components for automotive, industrial and machine-building applications.</p>
     <div class="cats">
-      <a class="cat" href="#grp-shafts">
-        <div class="pic"><img src="images/shaft.svg" alt="Shafts"></div>
-        <div class="body"><h3>Shafts</h3><p>Transmission, drive and precision shafts in various grades.</p></div>
+      <a class="cat ticked" href="#grp-shafts">
+        <div class="icon-tile"><svg class="ic"><use href="#i-shaft-cat"/></svg></div>
+        <div class="body"><span class="code">CAT. 01</span><h3>Shafts</h3><p>Transmission, drive and precision shafts in various grades.</p></div>
       </a>
-      <a class="cat" href="#grp-auto">
-        <div class="pic"><img src="images/automobile.svg" alt="Automobile components"></div>
-        <div class="body"><h3>Automobile</h3><p>Reliable automobile components and spare parts.</p></div>
+      <a class="cat ticked" href="#grp-auto">
+        <div class="icon-tile"><svg class="ic"><use href="#i-auto-cat"/></svg></div>
+        <div class="body"><span class="code">CAT. 02</span><h3>Automobile</h3><p>Reliable automobile components and spare parts.</p></div>
       </a>
-      <a class="cat" href="#grp-hyd">
-        <div class="pic"><img src="images/hydraulic.svg" alt="Hydraulic components"></div>
-        <div class="body"><h3>Hydraulic</h3><p>Cylinders, pistons and hydraulic assemblies.</p></div>
+      <a class="cat ticked" href="#grp-hyd">
+        <div class="icon-tile"><svg class="ic"><use href="#i-hyd-cat"/></svg></div>
+        <div class="body"><span class="code">CAT. 03</span><h3>Hydraulic</h3><p>Cylinders, pistons and hydraulic assemblies.</p></div>
       </a>
-      <a class="cat" href="#grp-pneu">
-        <div class="pic"><img src="images/pneumatic.svg" alt="Pneumatic components"></div>
-        <div class="body"><h3>Pneumatic</h3><p>Pneumatic cylinders, valves and fittings.</p></div>
+      <a class="cat ticked" href="#grp-pneu">
+        <div class="icon-tile"><svg class="ic"><use href="#i-pneu-cat"/></svg></div>
+        <div class="body"><span class="code">CAT. 04</span><h3>Pneumatic</h3><p>Pneumatic cylinders, valves and fittings.</p></div>
       </a>
     </div>
   </div>
@@ -252,45 +482,45 @@ footer .brand img{height:48px;margin-bottom:12px}
 
     <!-- SHAFTS -->
     <div class="prod-group" id="grp-shafts">
-      <div class="group-head"><div><h3>Shafts</h3><p>Precision-machined shafts for power transmission and motion.</p></div></div>
+      <div class="group-head"><span class="num">01</span><div><h3>Shafts</h3><p>Precision-machined shafts for power transmission and motion.</p></div></div>
       <div class="grid">
-        <div class="card"><div class="pic"><img loading="lazy" src="images/shaft.svg" alt="Transmission shaft"></div><div class="info"><span class="tag">Shaft</span><h4>Transmission Shaft</h4><p>Precision transmission shafts for smooth power delivery in machinery and drivelines.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/shaft.svg" alt="Splined drive shaft"></div><div class="info"><span class="tag">Shaft</span><h4>Splined Drive Shaft</h4><p>Splined shafts engineered for high-torque transfer and secure coupling.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/shaft.svg" alt="Piston rod shaft"></div><div class="info"><span class="tag">Shaft</span><h4>Piston Rod / Chrome Shaft</h4><p>Hard chrome plated rods and shafts with excellent surface finish and wear resistance.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/shaft.svg" alt="Custom machined axle"></div><div class="info"><span class="tag">Shaft</span><h4>Custom Machined Axle</h4><p>Axles and shafts manufactured to your drawings and dimensional specifications.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-sh-transmission"/></svg></div><div class="info"><span class="code">SGE-SH-01</span><h4>Transmission Shaft</h4><p>Precision transmission shafts for smooth power delivery in machinery and drivelines.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-sh-splined"/></svg></div><div class="info"><span class="code">SGE-SH-02</span><h4>Splined Drive Shaft</h4><p>Splined shafts engineered for high-torque transfer and secure coupling.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-sh-pistonrod"/></svg></div><div class="info"><span class="code">SGE-SH-03</span><h4>Piston Rod / Chrome Shaft</h4><p>Hard chrome plated rods and shafts with excellent surface finish and wear resistance.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-sh-axle"/></svg></div><div class="info"><span class="code">SGE-SH-04</span><h4>Custom Machined Axle</h4><p>Axles and shafts manufactured to your drawings and dimensional specifications.</p></div></div>
       </div>
     </div>
 
     <!-- AUTOMOBILE -->
     <div class="prod-group" id="grp-auto">
-      <div class="group-head"><div><h3>Automobile Components</h3><p>Durable parts for the automotive and vehicle segment.</p></div></div>
+      <div class="group-head"><span class="num">02</span><div><h3>Automobile Components</h3><p>Durable parts for the automotive and vehicle segment.</p></div></div>
       <div class="grid">
-        <div class="card"><div class="pic"><img loading="lazy" src="images/automobile.svg" alt="Gear component"></div><div class="info"><span class="tag">Automobile</span><h4>Gears & Pinions</h4><p>Precision gears and pinions for transmission and drive assemblies.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/automobile.svg" alt="Axle assembly"></div><div class="info"><span class="tag">Automobile</span><h4>Axle Shaft Assembly</h4><p>Heavy-duty axle shaft assemblies built for load and long service life.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/automobile.svg" alt="Mounting bracket"></div><div class="info"><span class="tag">Automobile</span><h4>Mounting Brackets</h4><p>Engine and component mounting brackets machined to tight tolerances.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/automobile.svg" alt="Bushes and spacers"></div><div class="info"><span class="tag">Automobile</span><h4>Bushes & Spacers</h4><p>Turned bushes, collars and spacers for suspension and chassis use.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-au-gears"/></svg></div><div class="info"><span class="code">SGE-AU-01</span><h4>Gears & Pinions</h4><p>Precision gears and pinions for transmission and drive assemblies.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-au-axleassy"/></svg></div><div class="info"><span class="code">SGE-AU-02</span><h4>Axle Shaft Assembly</h4><p>Heavy-duty axle shaft assemblies built for load and long service life.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-au-bracket"/></svg></div><div class="info"><span class="code">SGE-AU-03</span><h4>Mounting Brackets</h4><p>Engine and component mounting brackets machined to tight tolerances.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-au-bushes"/></svg></div><div class="info"><span class="code">SGE-AU-04</span><h4>Bushes & Spacers</h4><p>Turned bushes, collars and spacers for suspension and chassis use.</p></div></div>
       </div>
     </div>
 
     <!-- HYDRAULIC -->
     <div class="prod-group" id="grp-hyd">
-      <div class="group-head"><div><h3>Hydraulic Components</h3><p>Components for hydraulic power and motion systems.</p></div></div>
+      <div class="group-head"><span class="num">03</span><div><h3>Hydraulic Components</h3><p>Components for hydraulic power and motion systems.</p></div></div>
       <div class="grid">
-        <div class="card"><div class="pic"><img loading="lazy" src="images/hydraulic.svg" alt="Hydraulic cylinder"></div><div class="info"><span class="tag">Hydraulic</span><h4>Hydraulic Cylinder</h4><p>Single and double-acting hydraulic cylinders for industrial equipment.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/hydraulic.svg" alt="Hydraulic piston"></div><div class="info"><span class="tag">Hydraulic</span><h4>Piston & Gland</h4><p>Pistons, glands and end caps precision-turned for leak-free operation.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/hydraulic.svg" alt="Valve block"></div><div class="info"><span class="tag">Hydraulic</span><h4>Valve Blocks</h4><p>Manifold and valve blocks machined for hydraulic circuit control.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/hydraulic.svg" alt="Hydraulic fittings"></div><div class="info"><span class="tag">Hydraulic</span><h4>Adapters & Fittings</h4><p>Threaded adapters and fittings for high-pressure hydraulic lines.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-hy-cylinder"/></svg></div><div class="info"><span class="code">SGE-HY-01</span><h4>Hydraulic Cylinder</h4><p>Single and double-acting hydraulic cylinders for industrial equipment.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-hy-pistongland"/></svg></div><div class="info"><span class="code">SGE-HY-02</span><h4>Piston & Gland</h4><p>Pistons, glands and end caps precision-turned for leak-free operation.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-hy-valveblock"/></svg></div><div class="info"><span class="code">SGE-HY-03</span><h4>Valve Blocks</h4><p>Manifold and valve blocks machined for hydraulic circuit control.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-hy-fittings"/></svg></div><div class="info"><span class="code">SGE-HY-04</span><h4>Adapters & Fittings</h4><p>Threaded adapters and fittings for high-pressure hydraulic lines.</p></div></div>
       </div>
     </div>
 
     <!-- PNEUMATIC -->
     <div class="prod-group" id="grp-pneu">
-      <div class="group-head"><div><h3>Pneumatic Components</h3><p>Air-powered actuation and control components.</p></div></div>
+      <div class="group-head"><span class="num">04</span><div><h3>Pneumatic Components</h3><p>Air-powered actuation and control components.</p></div></div>
       <div class="grid">
-        <div class="card"><div class="pic"><img loading="lazy" src="images/pneumatic.svg" alt="Pneumatic cylinder"></div><div class="info"><span class="tag">Pneumatic</span><h4>Pneumatic Cylinder</h4><p>Compact and standard pneumatic cylinders for automation lines.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/pneumatic.svg" alt="Pneumatic valve"></div><div class="info"><span class="tag">Pneumatic</span><h4>Pneumatic Valves</h4><p>Directional control valves for reliable air flow switching.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/pneumatic.svg" alt="Air fittings"></div><div class="info"><span class="tag">Pneumatic</span><h4>Air Fittings & Connectors</h4><p>Push-in fittings and connectors for compressed-air systems.</p></div></div>
-        <div class="card"><div class="pic"><img loading="lazy" src="images/pneumatic.svg" alt="Piston seal kit"></div><div class="info"><span class="tag">Pneumatic</span><h4>Piston & Seal Kits</h4><p>Pistons, rods and seal kits for cylinder maintenance and repair.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-pn-cylinder"/></svg></div><div class="info"><span class="code">SGE-PN-01</span><h4>Pneumatic Cylinder</h4><p>Compact and standard pneumatic cylinders for automation lines.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-pn-valve"/></svg></div><div class="info"><span class="code">SGE-PN-02</span><h4>Pneumatic Valves</h4><p>Directional control valves for reliable air flow switching.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-pn-airfit"/></svg></div><div class="info"><span class="code">SGE-PN-03</span><h4>Air Fittings & Connectors</h4><p>Push-in fittings and connectors for compressed-air systems.</p></div></div>
+        <div class="card ticked"><div class="icon-tile"><svg class="ic"><use href="#i-pn-sealkit"/></svg></div><div class="info"><span class="code">SGE-PN-04</span><h4>Piston & Seal Kits</h4><p>Pistons, rods and seal kits for cylinder maintenance and repair.</p></div></div>
       </div>
     </div>
 
@@ -304,12 +534,12 @@ footer .brand img{height:48px;margin-bottom:12px}
     <h2>Why Choose Us</h2>
     <p class="lead">A dependable partner for engineering components — backed by quality, consistency and service.</p>
     <div class="why-grid">
-      <div class="why-card"><div class="ic">⚙️</div><h4>Precision Engineering</h4><p>Components machined to exact tolerances for reliable, repeatable performance.</p></div>
-      <div class="why-card"><div class="ic">🛡️</div><h4>Quality Assured</h4><p>Every batch is inspected and quality-checked before dispatch.</p></div>
-      <div class="why-card"><div class="ic">📦</div><h4>Custom & Bulk Supply</h4><p>Standard catalogue parts plus custom components made to your drawings.</p></div>
-      <div class="why-card"><div class="ic">🏭</div><h4>MSME Registered</h4><p>A registered manufacturing unit you can trust for compliant, documented supply.</p></div>
-      <div class="why-card"><div class="ic">🤝</div><h4>Trusted Service</h4><p>Responsive support and consistent delivery for every order.</p></div>
-      <div class="why-card"><div class="ic">💰</div><h4>Competitive Pricing</h4><p>Fair, transparent pricing without compromising on material quality.</p></div>
+      <div class="why-card"><svg class="ic"><use href="#i-caliper"/></svg><h4>Precision Engineering</h4><p>Components machined to exact tolerances for reliable, repeatable performance.</p></div>
+      <div class="why-card"><svg class="ic"><use href="#i-shieldcheck"/></svg><h4>Quality Assured</h4><p>Every batch is inspected and quality-checked before dispatch.</p></div>
+      <div class="why-card"><svg class="ic"><use href="#i-crate"/></svg><h4>Custom & Bulk Supply</h4><p>Standard catalogue parts plus custom components made to your drawings.</p></div>
+      <div class="why-card"><svg class="ic"><use href="#i-stamp"/></svg><h4>MSME Registered</h4><p>A registered manufacturing unit you can trust for compliant, documented supply.</p></div>
+      <div class="why-card"><svg class="ic"><use href="#i-handshake"/></svg><h4>Trusted Service</h4><p>Responsive support and consistent delivery for every order.</p></div>
+      <div class="why-card"><svg class="ic"><use href="#i-rupee"/></svg><h4>Competitive Pricing</h4><p>Fair, transparent pricing without compromising on material quality.</p></div>
     </div>
   </div>
 </section>
@@ -317,16 +547,24 @@ footer .brand img{height:48px;margin-bottom:12px}
 <!-- ABOUT -->
 <section class="section" id="about">
   <div class="container">
-    <div class="pic"><img src="images/automobile.svg" alt="Workshop"></div>
+    <div class="nameplate">
+      <div class="rivet tl"></div><div class="rivet tr"></div><div class="rivet bl"></div><div class="rivet br"></div>
+      <span class="np-eyebrow">Manufacturer's Plate</span>
+      <h3>Shri Ganesh Enterprises</h3>
+      <div class="np-row"><span>Unit</span><b>Taraori, Ramba, Nilokheri,<br>Karnal, Haryana — 132116</b></div>
+      <div class="np-row"><span>Prop.</span><b>Intezar Pal</b></div>
+      <div class="np-row"><span>GST</span><b>06EFYPP8740D1ZT</b></div>
+      <div class="np-row"><span>MSME</span><b>UDYAM-HR-10-0115006</b></div>
+    </div>
     <div>
-      <span class="eyebrow" style="text-align:left">About Us</span>
-      <h2>Shri Ganesh Enterprises</h2>
+      <span class="eyebrow">About Us</span>
+      <h2>Built on Precision, Run on Trust</h2>
       <p>Based in Taraori, Karnal (Haryana), Shri Ganesh Enterprises is a manufacturer and supplier of engineering components. We specialise in shafts, automobile components, hydraulic components and pneumatic components for a wide range of industrial and automotive applications.</p>
       <p>Led by proprietor <b>Mr. Intezar Pal</b>, our focus is on consistent quality, accurate machining and dependable supply — whether you need standard parts or custom components built to specification.</p>
       <ul>
-        <li>GST Registered — 06EFYPP8740D1ZT</li>
-        <li>MSME / Udyam — UDYAM-HR-10-0115006</li>
-        <li>Standard & custom component supply</li>
+        <li><svg class="ic"><use href="#i-shieldcheck"/></svg> GST Registered — 06EFYPP8740D1ZT</li>
+        <li><svg class="ic"><use href="#i-stamp"/></svg> MSME / Udyam — UDYAM-HR-10-0115006</li>
+        <li><svg class="ic"><use href="#i-crate"/></svg> Standard & custom component supply</li>
       </ul>
     </div>
   </div>
@@ -340,17 +578,17 @@ footer .brand img{height:48px;margin-bottom:12px}
     <p class="lead">Reach out for product details, specifications or bulk enquiries. We're happy to help.</p>
     <div class="contact-grid">
       <div class="cbox">
-        <div class="ic">📍</div><h4>Address</h4>
+        <svg class="ic"><use href="#i-pin"/></svg><h4>Address</h4>
         <p>Shop No 62, Taraori, Ramba,<br>Nilokheri, Karnal,<br>Haryana — 132116</p>
       </div>
       <div class="cbox">
-        <div class="ic">📞</div><h4>Phone</h4>
+        <svg class="ic"><use href="#i-phone"/></svg><h4>Phone</h4>
         <p><a href="tel:+918685983829">+91 86859 83829</a></p>
-        <p style="margin-top:10px;color:#9aa6bf">Proprietor: Intezar Pal</p>
+        <p style="margin-top:10px;color:#7e879c;font-family:var(--f-body)">Proprietor: Intezar Pal</p>
       </div>
       <div class="cbox">
-        <div class="ic">✉️</div><h4>Email</h4>
-        <p><a href="mailto:intezar.shreeganeshenterprises@gmail.com">intezar.shreeganeshenterprises@gmail.com</a></p>
+        <svg class="ic"><use href="#i-mail"/></svg><h4>Email</h4>
+        <p><a href="mailto:intezar.shreeganeshenterprises@gmail.com">intezar.shreeganesh<wbr>enterprises@gmail.com</a></p>
         <p style="margin-top:6px"><a href="mailto:intezarpal@outlook.com">intezarpal@outlook.com</a></p>
       </div>
     </div>
@@ -365,7 +603,7 @@ footer .brand img{height:48px;margin-bottom:12px}
 <footer>
   <div class="container">
     <div>
-      <div class="brand"><img src="images/logo.svg" alt="Shri Ganesh Enterprises"></div>
+      <div class="brand"><svg class="ic"><use href="#i-shaft-cat"/></svg>Shri Ganesh Enterprises</div>
       <p>Manufacturer & supplier of shafts, automobile, hydraulic and pneumatic components. Quality engineering, dependable supply.</p>
     </div>
     <div>
@@ -378,10 +616,10 @@ footer .brand img{height:48px;margin-bottom:12px}
     </div>
     <div>
       <h5>Reach Us</h5>
-      <a href="tel:+918685983829">📞 +91 86859 83829</a>
-      <a href="mailto:intezar.shreeganeshenterprises@gmail.com">✉️ Email Us</a>
-      <a>📍 Taraori, Karnal, Haryana — 132116</a>
-      <a>GST: 06EFYPP8740D1ZT</a>
+      <a href="tel:+918685983829"><svg class="ic"><use href="#i-phone"/></svg> +91 86859 83829</a>
+      <a href="mailto:intezar.shreeganeshenterprises@gmail.com"><svg class="ic"><use href="#i-mail"/></svg> Email Us</a>
+      <a><svg class="ic"><use href="#i-pin"/></svg> Taraori, Karnal, Haryana — 132116</a>
+      <a><svg class="ic"><use href="#i-stamp"/></svg> GST: 06EFYPP8740D1ZT</a>
     </div>
   </div>
   <div class="copy">© <span id="yr"></span> Shri Ganesh Enterprises. All rights reserved. &nbsp;|&nbsp; Prop. Intezar Pal</div>

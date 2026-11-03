@@ -8,16 +8,19 @@ HOW TO USE
 
 WHAT'S INSIDE
 - index.html .... the full single-page website
-- images/ ....... logo + SVG product graphics (self-contained)
+- images/ ....... logo.svg (brand mark) — self-contained, no other
+                   external files needed
 
 PRODUCT IMAGES
-- Every product card uses the built-in SVG graphic for its category
-  (images/shaft.svg, automobile.svg, hydraulic.svg, pneumatic.svg), so
-  nothing depends on an external photo host and nothing is ever broken
-  or mismatched.
-- To use YOUR OWN product photos: drop your .jpg files into /images and
-  in index.html change the matching  src="images/shaft.svg"  (etc.)
-  to  src="images/your-photo.jpg"  on the product(s) you want to update.
+- Every one of the 16 products has its own distinct line-icon, drawn
+  inline as an SVG <symbol> in an icon sprite near the top of
+  index.html (search for "ICON SPRITE"), and referenced from its card
+  with  <use href="#i-...">.  Nothing depends on an external photo
+  host, so nothing is ever broken or mismatched.
+- To use YOUR OWN product photos instead of an icon: in index.html,
+  replace the matching  <div class="icon-tile">...</div>  on a product
+  card with  <div class="icon-tile"><img src="images/your-photo.jpg"
+  style="width:100%;height:100%;object-fit:cover"></div>.
 
 SECTIONS
 Home | Categories | Products (Shafts, Automobile, Hydraulic, Pneumatic)
