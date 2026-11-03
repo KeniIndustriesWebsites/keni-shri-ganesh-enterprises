@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Pneumatic cylinder">
+<defs>
+<linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f8"/><stop offset="1" stop-color="#d9e2ee"/></linearGradient>
+<linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7cdd6"/><stop offset="0.4" stop-color="#f1f3f6"/><stop offset="0.65" stop-color="#aab2bd"/><stop offset="1" stop-color="#7d8793"/></linearGradient>
+</defs>
+<rect width="400" height="300" fill="url(#pbg)"/>
+<g transform="rotate(-10 200 150)">
+<rect x="90" y="122" width="170" height="56" rx="8" fill="url(#alu)" stroke="#6b7480" stroke-width="1.5"/>
+<rect x="80" y="116" width="16" height="68" rx="4" fill="url(#alu)" stroke="#6b7480"/>
+<rect x="254" y="116" width="16" height="68" rx="4" fill="url(#alu)" stroke="#6b7480"/>
+<rect x="270" y="140" width="80" height="20" rx="5" fill="url(#alu)" stroke="#6b7480"/>
+<g fill="#5b6472"><rect x="120" y="118" width="4" height="64"/><rect x="160" y="118" width="4" height="64"/><rect x="200" y="118" width="4" height="64"/><rect x="230" y="118" width="4" height="64"/></g>
+<circle cx="112" cy="110" r="8" fill="#2fae6a"/><circle cx="238" cy="110" r="8" fill="#2fae6a"/>
+<rect x="110" y="102" width="4" height="12" fill="#2fae6a"/><rect x="236" y="102" width="4" height="12" fill="#2fae6a"/>
+</g>
+<text x="200" y="282" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#1f3a93" text-anchor="middle">Pneumatic Cylinder</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 120" role="img" aria-label="Shri Ganesh Enterprises">
+<g transform="translate(6,12)">
+<path d="M70 8 C40 4 18 14 20 34 C22 52 58 50 60 64 C61 76 40 78 24 70 L30 86 C56 96 86 84 84 62 C82 44 46 46 44 34 C43 24 62 22 78 28 Z" fill="#1f4bd8"/>
+<path d="M92 14 C70 10 52 24 52 46 C52 70 74 84 98 80 C112 78 122 70 124 56 L100 56 L100 46 L128 46 C130 70 110 92 86 90 C58 88 40 68 40 46 C40 22 62 4 90 8 C106 10 118 18 124 30 L108 38 C104 30 100 24 92 22 Z" fill="#d0241f"/>
+</g>
+<text x="150" y="62" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="800" fill="#1f3a93">SHRI GANESH</text>
+<text x="152" y="88" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" letter-spacing="8" fill="#555">ENTERPRISES</text>
+</svg>

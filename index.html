@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shri Ganesh Enterprises — Shafts, Automobile, Hydraulic & Pneumatic Components</title>
+<meta name="description" content="Shri Ganesh Enterprises, Taraori (Karnal, Haryana) — manufacturer and supplier of precision shafts, automobile components, hydraulic components and pneumatic components.">
+<link rel="icon" href="images/logo.svg">
+<style>
+:root{
+  --blue:#1f3a93; --blue2:#2a4fc4; --red:#d0241f; --dark:#12182a;
+  --ink:#1f2633; --muted:#5b6678; --line:#e3e8f0; --bg:#f6f8fb; --card:#ffffff;
+  --radius:14px; --shadow:0 10px 30px rgba(20,24,42,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.container{width:min(1180px,92%);margin:0 auto}
+.btn{display:inline-block;padding:12px 26px;border-radius:40px;font-weight:700;font-size:.95rem;transition:.2s;cursor:pointer;border:2px solid transparent}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:#ad1b17}
+.btn-ghost{border-color:#fff;color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--blue)}
+.section{padding:78px 0}
+.section h2{font-size:2rem;color:var(--blue);text-align:center;margin-bottom:8px}
+.section .lead{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 46px}
+.eyebrow{display:block;text-align:center;color:var(--red);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
+
+/* top bar */
+.topbar{background:var(--dark);color:#cfd6e6;font-size:.82rem}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 0}
+.topbar b{color:#fff}
+.topbar span{opacity:.9}
+
+/* header */
+header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:52px}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{font-weight:600;color:var(--ink);font-size:.95rem;position:relative}
+.menu a:hover{color:var(--red)}
+.menu a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--red);transition:.25s}
+.menu a:hover::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer}
+.hamburger span{width:26px;height:3px;background:var(--blue);border-radius:2px}
+
+/* hero */
+.hero{background:linear-gradient(120deg,#16205a 0%,#1f3a93 55%,#2a4fc4 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-80px;width:460px;height:460px;background:radial-gradient(circle,rgba(208,36,31,.35),transparent 65%);border-radius:50%}
+.hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:86px 0;position:relative;z-index:2}
+.hero h1{font-size:2.9rem;line-height:1.12;margin-bottom:18px}
+.hero h1 span{color:#ffd34d}
+.hero p{font-size:1.1rem;color:#dfe5f5;margin-bottom:28px;max-width:560px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:26px;backdrop-filter:blur(4px)}
+.hero-card h3{font-size:1.05rem;margin-bottom:14px;color:#ffd34d}
+.hero-card ul{list-style:none}
+.hero-card li{padding:8px 0 8px 28px;position:relative;color:#eaf0ff;font-size:.96rem;border-bottom:1px dashed rgba(255,255,255,.14)}
+.hero-card li:last-child{border:0}
+.hero-card li::before{content:"✦";position:absolute;left:0;color:var(--red);font-weight:700}
+
+/* stats */
+.stats{background:#fff}
+.stats .container{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:40px 0}
+.stat{text-align:center;padding:14px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat b{display:block;font-size:2rem;color:var(--red);font-weight:800}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cat{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.25s;border:1px solid var(--line)}
+.cat:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,24,42,.14)}
+.cat .pic{aspect-ratio:4/3;background:#eef2f7;overflow:hidden}
+.cat .pic img{width:100%;height:100%;object-fit:cover}
+.cat .body{padding:18px 18px 22px}
+.cat h3{color:var(--blue);font-size:1.12rem;margin-bottom:6px}
+.cat p{color:var(--muted);font-size:.9rem}
+
+/* products */
+#products{background:#fff}
+.prod-group{margin-bottom:54px}
+.prod-group:last-child{margin-bottom:0}
+.group-head{display:flex;align-items:center;gap:14px;margin-bottom:24px;border-left:5px solid var(--red);padding-left:14px}
+.group-head h3{color:var(--blue);font-size:1.5rem}
+.group-head p{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cdd7ea}
+.card .pic{aspect-ratio:4/3;background:#eef2f7;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .pic img{transform:scale(1.06)}
+.card .info{padding:16px;flex:1;display:flex;flex-direction:column}
+.card .tag{align-self:flex-start;background:#eaf0ff;color:var(--blue);font-size:.68rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:30px;margin-bottom:10px}
+.card h4{font-size:1.02rem;color:var(--ink);margin-bottom:6px}
+.card p{color:var(--muted);font-size:.86rem;flex:1}
+
+/* why */
+#why{background:linear-gradient(180deg,#f6f8fb,#eef2f8)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.why-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border-top:4px solid var(--red)}
+.why-card .ic{width:52px;height:52px;border-radius:12px;background:#eaf0ff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px}
+.why-card h4{color:var(--blue);margin-bottom:8px;font-size:1.1rem}
+.why-card p{color:var(--muted);font-size:.92rem}
+
+/* about */
+#about .container{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+#about .pic img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%}
+#about h2{text-align:left;margin-bottom:16px}
+#about p{color:var(--muted);margin-bottom:14px}
+#about ul{list-style:none;margin-top:8px}
+#about li{padding:8px 0 8px 30px;position:relative;font-weight:600;color:var(--ink)}
+#about li::before{content:"✔";position:absolute;left:0;color:var(--red)}
+
+/* contact */
+#contact{background:var(--dark);color:#dfe5f5}
+#contact h2{color:#fff}
+#contact .lead{color:#aeb8d0}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.cbox{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:26px;text-align:center}
+.cbox .ic{font-size:1.8rem;margin-bottom:12px}
+.cbox h4{color:#ffd34d;margin-bottom:8px;font-size:1.05rem}
+.cbox p,.cbox a{color:#cfd6e6;font-size:.94rem;word-break:break-word}
+.cbox a:hover{color:#fff}
+.map-wrap{margin-top:34px;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.map-wrap iframe{width:100%;height:300px;border:0;filter:grayscale(.2) contrast(1.05)}
+
+/* footer */
+footer{background:#0b0f1c;color:#9aa6bf;font-size:.88rem}
+footer .container{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding:48px 0 24px}
+footer h5{color:#fff;margin-bottom:14px;font-size:1rem}
+footer a{display:block;padding:4px 0;color:#9aa6bf}
+footer a:hover{color:#fff}
+footer .brand img{height:48px;margin-bottom:12px}
+.copy{border-top:1px solid rgba(255,255,255,.08);text-align:center;padding:16px 0;color:#6b7690;font-size:.82rem}
+
+@media(max-width:980px){
+  .hero .container{grid-template-columns:1fr;padding:60px 0}
+  .cats,.grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr}
+  .stats .container{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border:0}
+  #about .container,.contact-grid{grid-template-columns:1fr}
+  footer .container{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .menu{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:10px 20px;box-shadow:0 10px 20px rgba(0,0,0,.1)}
+  .menu.open{display:flex}
+  .menu a{padding:12px 0;border-bottom:1px solid var(--line);width:100%}
+  .hamburger{display:flex}
+  .hero h1{font-size:2.1rem}
+  .cats,.grid{grid-template-columns:1fr}
+  .section{padding:54px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <span>📍 Taraori, Karnal, Haryana — 132116</span>
+    <span>GST: <b>06EFYPP8740D1ZT</b> &nbsp;|&nbsp; MSME: <b>UDYAM-HR-10-0115006</b></span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home"><img src="images/logo.svg" alt="Shri Ganesh Enterprises"></a>
+    <nav class="menu" id="menu">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#why">Why Us</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="hamburger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div>
+      <h1>Precision <span>Shafts</span> & Engineering Components</h1>
+      <p>Shri Ganesh Enterprises manufactures and supplies quality shafts, automobile, hydraulic and pneumatic components — built to specification and trusted across industry.</p>
+      <div class="cta">
+        <a href="#products" class="btn btn-primary">View Products</a>
+        <a href="#contact" class="btn btn-ghost">Contact Us</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>We Deal In</h3>
+      <ul>
+        <li>Shafts — precision & custom</li>
+        <li>Automobile Components</li>
+        <li>Hydraulic Components</li>
+        <li>Pneumatic Components</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stat"><b>4+</b><span>Product Categories</span></div>
+    <div class="stat"><b>16+</b><span>Components Supplied</span></div>
+    <div class="stat"><b>100%</b><span>Quality Checked</span></div>
+    <div class="stat"><b>MSME</b><span>Registered Unit</span></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="container">
+    <span class="eyebrow">What We Offer</span>
+    <h2>Our Product Categories</h2>
+    <p class="lead">A complete range of engineering components for automotive, industrial and machine-building applications.</p>
+    <div class="cats">
+      <a class="cat" href="#grp-shafts">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=700&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/shaft.svg'" alt="Shafts"></div>
+        <div class="body"><h3>Shafts</h3><p>Transmission, drive and precision shafts in various grades.</p></div>
+      </a>
+      <a class="cat" href="#grp-auto">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=700&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/automobile.svg'" alt="Automobile components"></div>
+        <div class="body"><h3>Automobile</h3><p>Reliable automobile components and spare parts.</p></div>
+      </a>
+      <a class="cat" href="#grp-hyd">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/hydraulic.svg'" alt="Hydraulic components"></div>
+        <div class="body"><h3>Hydraulic</h3><p>Cylinders, pistons and hydraulic assemblies.</p></div>
+      </a>
+      <a class="cat" href="#grp-pneu">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=700&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/pneumatic.svg'" alt="Pneumatic components"></div>
+        <div class="body"><h3>Pneumatic</h3><p>Pneumatic cylinders, valves and fittings.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="container">
+    <span class="eyebrow">Our Range</span>
+    <h2>Products</h2>
+    <p class="lead">Browse our components by category. For specifications or bulk enquiry, reach us using the contact details below.</p>
+
+    <!-- SHAFTS -->
+    <div class="prod-group" id="grp-shafts">
+      <div class="group-head"><div><h3>Shafts</h3><p>Precision-machined shafts for power transmission and motion.</p></div></div>
+      <div class="grid">
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/shaft.svg'" alt="Transmission shaft"></div><div class="info"><span class="tag">Shaft</span><h4>Transmission Shaft</h4><p>Precision transmission shafts for smooth power delivery in machinery and drivelines.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/shaft.svg'" alt="Splined drive shaft"></div><div class="info"><span class="tag">Shaft</span><h4>Splined Drive Shaft</h4><p>Splined shafts engineered for high-torque transfer and secure coupling.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/shaft.svg'" alt="Piston rod shaft"></div><div class="info"><span class="tag">Shaft</span><h4>Piston Rod / Chrome Shaft</h4><p>Hard chrome plated rods and shafts with excellent surface finish and wear resistance.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1581092334702-0883c098e602?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/shaft.svg'" alt="Custom machined axle"></div><div class="info"><span class="tag">Shaft</span><h4>Custom Machined Axle</h4><p>Axles and shafts manufactured to your drawings and dimensional specifications.</p></div></div>
+      </div>
+    </div>
+
+    <!-- AUTOMOBILE -->
+    <div class="prod-group" id="grp-auto">
+      <div class="group-head"><div><h3>Automobile Components</h3><p>Durable parts for the automotive and vehicle segment.</p></div></div>
+      <div class="grid">
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/automobile.svg'" alt="Gear component"></div><div class="info"><span class="tag">Automobile</span><h4>Gears & Pinions</h4><p>Precision gears and pinions for transmission and drive assemblies.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/automobile.svg'" alt="Axle assembly"></div><div class="info"><span class="tag">Automobile</span><h4>Axle Shaft Assembly</h4><p>Heavy-duty axle shaft assemblies built for load and long service life.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/automobile.svg'" alt="Mounting bracket"></div><div class="info"><span class="tag">Automobile</span><h4>Mounting Brackets</h4><p>Engine and component mounting brackets machined to tight tolerances.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/automobile.svg'" alt="Bushes and spacers"></div><div class="info"><span class="tag">Automobile</span><h4>Bushes & Spacers</h4><p>Turned bushes, collars and spacers for suspension and chassis use.</p></div></div>
+      </div>
+    </div>
+
+    <!-- HYDRAULIC -->
+    <div class="prod-group" id="grp-hyd">
+      <div class="group-head"><div><h3>Hydraulic Components</h3><p>Components for hydraulic power and motion systems.</p></div></div>
+      <div class="grid">
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/hydraulic.svg'" alt="Hydraulic cylinder"></div><div class="info"><span class="tag">Hydraulic</span><h4>Hydraulic Cylinder</h4><p>Single and double-acting hydraulic cylinders for industrial equipment.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/hydraulic.svg'" alt="Hydraulic piston"></div><div class="info"><span class="tag">Hydraulic</span><h4>Piston & Gland</h4><p>Pistons, glands and end caps precision-turned for leak-free operation.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/hydraulic.svg'" alt="Valve block"></div><div class="info"><span class="tag">Hydraulic</span><h4>Valve Blocks</h4><p>Manifold and valve blocks machined for hydraulic circuit control.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/hydraulic.svg'" alt="Hydraulic fittings"></div><div class="info"><span class="tag">Hydraulic</span><h4>Adapters & Fittings</h4><p>Threaded adapters and fittings for high-pressure hydraulic lines.</p></div></div>
+      </div>
+    </div>
+
+    <!-- PNEUMATIC -->
+    <div class="prod-group" id="grp-pneu">
+      <div class="group-head"><div><h3>Pneumatic Components</h3><p>Air-powered actuation and control components.</p></div></div>
+      <div class="grid">
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/pneumatic.svg'" alt="Pneumatic cylinder"></div><div class="info"><span class="tag">Pneumatic</span><h4>Pneumatic Cylinder</h4><p>Compact and standard pneumatic cylinders for automation lines.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/pneumatic.svg'" alt="Pneumatic valve"></div><div class="info"><span class="tag">Pneumatic</span><h4>Pneumatic Valves</h4><p>Directional control valves for reliable air flow switching.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/pneumatic.svg'" alt="Air fittings"></div><div class="info"><span class="tag">Pneumatic</span><h4>Air Fittings & Connectors</h4><p>Push-in fittings and connectors for compressed-air systems.</p></div></div>
+        <div class="card"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=600&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/pneumatic.svg'" alt="Piston seal kit"></div><div class="info"><span class="tag">Pneumatic</span><h4>Piston & Seal Kits</h4><p>Pistons, rods and seal kits for cylinder maintenance and repair.</p></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section" id="why">
+  <div class="container">
+    <span class="eyebrow">Our Strength</span>
+    <h2>Why Choose Us</h2>
+    <p class="lead">A dependable partner for engineering components — backed by quality, consistency and service.</p>
+    <div class="why-grid">
+      <div class="why-card"><div class="ic">⚙️</div><h4>Precision Engineering</h4><p>Components machined to exact tolerances for reliable, repeatable performance.</p></div>
+      <div class="why-card"><div class="ic">🛡️</div><h4>Quality Assured</h4><p>Every batch is inspected and quality-checked before dispatch.</p></div>
+      <div class="why-card"><div class="ic">📦</div><h4>Custom & Bulk Supply</h4><p>Standard catalogue parts plus custom components made to your drawings.</p></div>
+      <div class="why-card"><div class="ic">🏭</div><h4>MSME Registered</h4><p>A registered manufacturing unit you can trust for compliant, documented supply.</p></div>
+      <div class="why-card"><div class="ic">🤝</div><h4>Trusted Service</h4><p>Responsive support and consistent delivery for every order.</p></div>
+      <div class="why-card"><div class="ic">💰</div><h4>Competitive Pricing</h4><p>Fair, transparent pricing without compromising on material quality.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="pic"><img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='images/automobile.svg'" alt="Workshop"></div>
+    <div>
+      <span class="eyebrow" style="text-align:left">About Us</span>
+      <h2>Shri Ganesh Enterprises</h2>
+      <p>Based in Taraori, Karnal (Haryana), Shri Ganesh Enterprises is a manufacturer and supplier of engineering components. We specialise in shafts, automobile components, hydraulic components and pneumatic components for a wide range of industrial and automotive applications.</p>
+      <p>Led by proprietor <b>Mr. Intezar Pal</b>, our focus is on consistent quality, accurate machining and dependable supply — whether you need standard parts or custom components built to specification.</p>
+      <ul>
+        <li>GST Registered — 06EFYPP8740D1ZT</li>
+        <li>MSME / Udyam — UDYAM-HR-10-0115006</li>
+        <li>Standard & custom component supply</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <span class="eyebrow">Get In Touch</span>
+    <h2>Contact Us</h2>
+    <p class="lead">Reach out for product details, specifications or bulk enquiries. We're happy to help.</p>
+    <div class="contact-grid">
+      <div class="cbox">
+        <div class="ic">📍</div><h4>Address</h4>
+        <p>Shop No 62, Taraori, Ramba,<br>Nilokheri, Karnal,<br>Haryana — 132116</p>
+      </div>
+      <div class="cbox">
+        <div class="ic">📞</div><h4>Phone</h4>
+        <p><a href="tel:+918685983829">+91 86859 83829</a></p>
+        <p style="margin-top:10px;color:#9aa6bf">Proprietor: Intezar Pal</p>
+      </div>
+      <div class="cbox">
+        <div class="ic">✉️</div><h4>Email</h4>
+        <p><a href="mailto:intezar.shreeganeshenterprises@gmail.com">intezar.shreeganeshenterprises@gmail.com</a></p>
+        <p style="margin-top:6px"><a href="mailto:intezarpal@outlook.com">intezarpal@outlook.com</a></p>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe title="Location — Taraori, Karnal" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Taraori,Karnal,Haryana,132116&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div>
+      <div class="brand"><img src="images/logo.svg" alt="Shri Ganesh Enterprises"></div>
+      <p>Manufacturer & supplier of shafts, automobile, hydraulic and pneumatic components. Quality engineering, dependable supply.</p>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h5>Reach Us</h5>
+      <a href="tel:+918685983829">📞 +91 86859 83829</a>
+      <a href="mailto:intezar.shreeganeshenterprises@gmail.com">✉️ Email Us</a>
+      <a>📍 Taraori, Karnal, Haryana — 132116</a>
+      <a>GST: 06EFYPP8740D1ZT</a>
+    </div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Shri Ganesh Enterprises. All rights reserved. &nbsp;|&nbsp; Prop. Intezar Pal</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){menu.classList.toggle('open')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open')})});
+</script>
+</body>
+</html>
