@@ -22,6 +22,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+html,body{overflow-x:hidden;max-width:100%}
 body{font-family:var(--f-body);color:var(--ink);background:var(--paper);line-height:1.65;font-size:16px}
 a{text-decoration:none;color:inherit}
 img,svg{display:block;max-width:100%}
@@ -55,7 +56,7 @@ img,svg{display:block;max-width:100%}
 /* title block (replaces top info bar) */
 .titleblock{background:var(--graphite);color:#aab2c3;font-family:var(--f-mono);font-size:.74rem}
 .titleblock .container{display:flex;flex-wrap:wrap;gap:0;padding:9px 0}
-.tb-cell{padding:2px 20px;border-left:1px solid var(--line-dark)}
+.tb-cell{padding:2px 20px;border-left:1px solid var(--line-dark);min-width:0}
 .tb-cell:first-child{border-left:0;padding-left:0}
 .tb-cell b{color:#e9e4d6;font-weight:600}
 
@@ -88,8 +89,8 @@ header{background:var(--paper);position:sticky;top:0;z-index:50;border-bottom:1p
 
 /* spec strip */
 .specstrip{background:var(--paper2);border-bottom:1px solid var(--line)}
-.specstrip .container{display:grid;grid-template-columns:repeat(4,1fr);padding:34px 0}
-.spec{text-align:center;padding:10px;border-left:1px solid var(--line)}
+.specstrip .container{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:34px 0}
+.spec{text-align:center;padding:10px;border-left:1px solid var(--line);min-width:0}
 .spec:first-child{border-left:0}
 .spec b{display:block;font-family:var(--f-display);font-size:1.9rem;color:var(--orange-dark);font-weight:700}
 .spec span{font-family:var(--f-mono);color:var(--muted);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
@@ -190,7 +191,7 @@ footer a .ic{width:14px;height:14px;flex-shrink:0}
   .hero-art{max-width:420px}
   .cats,.grid{grid-template-columns:repeat(2,1fr)}
   .why-grid{grid-template-columns:1fr}
-  .specstrip .container{grid-template-columns:repeat(2,1fr)}
+  .specstrip .container{grid-template-columns:repeat(2,minmax(0,1fr))}
   .spec:nth-child(2n+1){border-left:0}
   .spec:nth-child(n+3){border-top:1px solid var(--line);padding-top:20px}
   #about .container,.contact-grid{grid-template-columns:1fr}
@@ -203,9 +204,10 @@ footer a .ic{width:14px;height:14px;flex-shrink:0}
   .menu a{padding:13px 0;border-bottom:1px solid var(--line);width:100%}
   .hamburger{display:flex}
   .hero h1{font-size:2.1rem}
-  .cats,.grid{grid-template-columns:1fr}
   .section{padding:58px 0}
-  .tb-cell{padding:2px 12px;font-size:.68rem}
+  .titleblock .container{flex-direction:column;padding:8px 0}
+  .tb-cell{padding:3px 0;font-size:.68rem;border-left:0;border-top:1px solid var(--line-dark)}
+  .tb-cell:first-child{border-top:0}
 }
 </style>
 </head>
