@@ -11,12 +11,13 @@ WHAT'S INSIDE
 - images/ ....... logo + SVG product graphics (self-contained)
 
 PRODUCT IMAGES
-- Each product loads a real photo from the web (Unsplash) when online.
-- If any web image is unavailable, it automatically falls back to the
-  built-in SVG graphic in /images, so no image is ever broken.
+- Every product card uses the built-in SVG graphic for its category
+  (images/shaft.svg, automobile.svg, hydraulic.svg, pneumatic.svg), so
+  nothing depends on an external photo host and nothing is ever broken
+  or mismatched.
 - To use YOUR OWN product photos: drop your .jpg files into /images and
-  in index.html change the matching  src="https://images.unsplash..."
-  to  src="images/your-photo.jpg"  (the onerror fallback can stay).
+  in index.html change the matching  src="images/shaft.svg"  (etc.)
+  to  src="images/your-photo.jpg"  on the product(s) you want to update.
 
 SECTIONS
 Home | Categories | Products (Shafts, Automobile, Hydraulic, Pneumatic)
